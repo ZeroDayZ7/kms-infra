@@ -18,6 +18,9 @@ services:
     image: ghcr.io/spiffe/spire-server:1.11.1
     container_name: spire-server
     hostname: spire-server
+    # The KMS UDS socket is mode 0660 and owned by GID 10001 (appgroup).
+    group_add:
+      - "10001"
     depends_on:
       spire-kms-plugin-builder:
         condition: service_completed_successfully
